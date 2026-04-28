@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff1df" />
+    <meta name="description" content="今日盲盒惊喜：美食、出游与 SSS 隐藏神秘礼物。" />
+    <title>今日盲盒惊喜</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preload" as="image" href="./public/assets/home-reference.png" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app-shell" aria-live="polite">
+      <section class="phone-frame" aria-label="今日盲盒惊喜应用">
+        <div class="ambient ambient-a"></div>
+        <div class="ambient ambient-b"></div>
+        <div class="ambient ambient-c"></div>
+        <header class="topbar" aria-label="应用状态栏">
+          <span class="time">9:41</span>
+          <span class="signal" aria-hidden="true">▰▰▰ ︾ 🔋</span>
+        </header>
+
+        <section class="hero" id="homeView">
+          <div class="kicker">✨ 今日份小惊喜</div>
+          <h1>今日盲盒惊喜</h1>
+          <p class="subtitle">轻轻点一下，看看今天会抽到什么 ✨</p>
+          <nav class="category-pills" aria-label="盲盒类型筛选">
+            <button class="pill active" data-filter="all" type="button">🌈 全部惊喜</button>
+            <button class="pill" data-filter="food" type="button">🧁 美食盲盒</button>
+            <button class="pill" data-filter="play" type="button">🎡 游玩盲盒</button>
+            <button class="pill sss-pill" data-filter="hidden" type="button">👑 SSS隐藏款</button>
+          </nav>
+
+          <div class="gift-stage" aria-hidden="true">
+            <div class="ribbon ribbon-left"></div>
+            <div class="ribbon ribbon-right"></div>
+            <div class="gift-box" id="giftBox">
+              <div class="gift-lid"><span class="gift-bow"></span></div>
+              <div class="gift-body">
+                <span class="gift-sticker bear">ʕ•ᴥ•ʔ</span>
+                <span class="gift-sticker question">?</span>
+                <span class="gift-sticker heart">♥</span>
+              </div>
+              <div class="gift-glow"></div>
+            </div>
+            <div class="speech-bubble">今日份惊喜<br />等你来开启 💗</div>
+          </div>
+
+          <section class="preview-card" aria-label="可能抽中的惊喜">
+            <h2>· 可能抽中的惊喜 ·</h2>
+            <div class="preview-grid">
+              <article><span class="preview-icon">🍰</span><b>美味美食</b><small>治愈你的味蕾</small></article>
+              <article><span class="preview-icon">🎡</span><b>趣味出游</b><small>发现快乐时光</small></article>
+              <article><span class="preview-icon">🎁</span><b>神秘隐藏款</b><small>稀有惊喜等你拿</small></article>
+            </div>
+          </section>
+          <button class="primary-cta" id="drawButton" type="button"><span>立即拆开</span><i>✦</i></button>
+          <p class="footer-note">♡ 每一次拆开都是心动瞬间 ♡</p>
+        </section>
+
+        <section class="result hidden" id="resultView" aria-label="抽取结果">
+          <div class="result-heading">
+            <p id="resultKicker">恭喜抽中</p>
+            <h2 id="resultHeadline">好运降临，惊喜属于你</h2>
+          </div>
+          <div class="opened-box" id="openedBox" aria-hidden="true">
+            <div class="box-light"></div>
+            <div class="opened-lid"></div>
+            <div class="opened-body"></div>
+            <div class="prize-float" id="prizeIcon">🧋</div>
+          </div>
+          <article class="result-card" id="resultCard">
+            <div class="card-top">
+              <span class="type-chip" id="resultType">美食盲盒</span>
+              <span class="rarity-chip" id="resultRarity">SR</span>
+            </div>
+            <div class="result-content">
+              <div>
+                <h3 id="resultTitle">爷爷不泡茶</h3>
+                <div class="dash"></div>
+                <p id="resultDescription">今日抽中香香甜甜的奶茶奖励，去喝一杯喜欢的吧。</p>
+              </div>
+              <div class="result-emoji" id="resultEmoji" aria-hidden="true">🧋</div>
+            </div>
+          </article>
+          <section class="micro-suggestions" id="microSuggestions" aria-label="小提示">
+            <span>📷 治愈留影</span><span>☕ 慢慢享受</span><span>💗 收下心动</span>
+          </section>
+          <div class="action-row">
+            <button class="primary-cta compact" id="againButton" type="button">再拆一次</button>
+            <button class="secondary-cta" id="posterButton" type="button">生成分享海报</button>
+          </div>
+          <button class="ghost-cta" id="backButton" type="button">回到首页</button>
+        </section>
+
+        <section class="poster-drawer hidden" id="posterDrawer" aria-label="分享海报">
+          <div class="drawer-card">
+            <div class="drawer-head">
+              <h2>分享海报图</h2>
+              <button id="closePoster" type="button" aria-label="关闭海报">×</button>
+            </div>
+            <canvas id="posterCanvas" width="1080" height="1920"></canvas>
+            <div class="action-row">
+              <button class="primary-cta compact" id="downloadPoster" type="button">保存海报 PNG</button>
+              <button class="secondary-cta" id="copyText" type="button">复制文案</button>
+            </div>
+            <p class="poster-tip">海报由当前抽取结果实时生成，适合截图或下载后发送。</p>
+          </div>
+        </section>
+
+        <section class="reference-strip" aria-label="AI 视觉参考图">
+          <button id="referenceToggle" type="button">查看 AI 视觉参考图</button>
+          <div class="reference-grid hidden" id="referenceGrid">
+            <img src="./public/assets/home-reference.png" alt="首页视觉参考图" loading="lazy" />
+            <img src="./public/assets/food-reference.png" alt="美食结果视觉参考图" loading="lazy" />
+            <img src="./public/assets/play-reference.png" alt="游玩结果视觉参考图" loading="lazy" />
+            <img src="./public/assets/sss-reference.png" alt="SSS隐藏结果视觉参考图" loading="lazy" />
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="./src/blindBoxData.js" defer></script>
+    <script src="./src/app.js" defer></script>
+  </body>
+</html>

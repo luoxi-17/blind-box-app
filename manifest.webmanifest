@@ -1,0 +1,9 @@
+{
+  "name": "今日盲盒惊喜",
+  "short_name": "盲盒惊喜",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff1df",
+  "theme_color": "#ff8f86",
+  "icons": []
+}
